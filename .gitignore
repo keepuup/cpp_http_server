@@ -5,8 +5,8 @@ build/
 *.so
 
 # Executables
-server
-client
+/server
+/client
 
 # Logs
 *.log
