@@ -78,8 +78,10 @@ MySQL Database
 - **DAO 层**：负责数据库操作和连接池管理。
 - **Common 层**：提供日志等公共功能。
 
+
 ## 五、项目目录
 
+```text
 cpp_http_server/
 ├── include/
 │   ├── Logger.h
@@ -106,6 +108,7 @@ cpp_http_server/
 ├── CMakeLists.txt
 ├── README.md
 └── .gitignore
+```
 
 
 ## 六、运行环境
@@ -146,7 +149,6 @@ CREATE TABLE users (
 
 还需要创建具有必要数据库权限的 MySQL 应用账号，并根据实际代码中的连接池配置设置数据库主机、端口、账号和密码。
 
-**注意：不要将真实数据库密码提交到 GitHub。**
 
 ## 八、编译与运行
 
