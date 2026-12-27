@@ -350,7 +350,44 @@ void handleClient(int client_fd) {
             }
 
             if (length_value > MAX_BODY_SIZE) {
+
                 cout << "Request body too large!" << endl;
+
+                // 构造统一格式的 JSON 错误响应
+                string error_body =
+                    R"({"code":413,"message":"Request body too large","data":{}})";
+
+                string error_response =
+                    "HTTP/1.1 413 Payload Too Large\r\n"
+                    "Content-Type: application/json; charset=utf-8\r\n"
+                    "Content-Length: " + to_string(error_body.size()) + "\r\n"
+                    "Connection: close\r\n"
+                    "\r\n" +
+                    error_body;
+
+                // 发送完整响应
+                size_t total_sent = 0;
+
+                while (total_sent < error_response.size()) {
+
+                    ssize_t n = send(
+                        client_fd,
+                        error_response.data() + total_sent,
+                        error_response.size() - total_sent,
+                        MSG_NOSIGNAL
+                    );
+
+                    if (n < 0 && errno == EINTR) {
+                        continue;
+                    }
+
+                    if (n <= 0) {
+                        break;
+                    }
+
+                    total_sent += static_cast<size_t>(n);
+                }
+
                 close(client_fd);
                 return;
             }
