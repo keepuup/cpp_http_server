@@ -80,8 +80,7 @@ MySQL Database
 
 ## 五、项目目录
 
-```text
-stage1/
+cpp_http_server/
 ├── include/
 │   ├── Logger.h
 │   ├── MysqlConnectionPool.h
@@ -90,21 +89,23 @@ stage1/
 │   └── UserService.h
 │
 ├── src/
-│   ├── common/
-│   │   └── Logger.cpp
-│   ├── dao/
-│   │   ├── MysqlConnectionPool.cpp
-│   │   └── UserDao.cpp
+│   ├── server/
+│   │   └── server.cpp
 │   ├── router/
 │   │   └── Router.cpp
-│   └── service/
-│       └── UserService.cpp
+│   ├── service/
+│   │   └── UserService.cpp
+│   ├── dao/
+│   │   ├── UserDao.cpp
+│   │   └── MysqlConnectionPool.cpp
+│   └── common/
+│       └── Logger.cpp
 │
-├── server.cpp
+├── build/              # CMake 构建目录（不提交）
+├── client.cpp          # 测试客户端
 ├── CMakeLists.txt
 ├── README.md
 └── .gitignore
-```
 
 ## 六、运行环境
 
